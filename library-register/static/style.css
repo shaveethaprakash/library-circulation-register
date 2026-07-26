@@ -1,0 +1,288 @@
+/* ---------------------------------------------------------------
+   Design direction: a library card-catalog, not a generic dashboard.
+   Palette: parchment ground, ink-navy text, a brass rule for structure,
+   forest-green for "in good standing" states, a muted rust for overdue.
+   Typography: serif display (catalog heading), monospace for dates
+   and IDs (the stamped-card feel), system sans for body/controls.
+   No external fonts are loaded -- system stacks only.
+   ------------------------------------------------------------- */
+
+:root {
+  --parchment: #EDE6D6;
+  --parchment-card: #F7F2E7;
+  --ink: #232323;
+  --ink-soft: #55503F;
+  --brass: #9C7A3C;
+  --brass-line: #C9AF7C;
+  --forest: #33562E;
+  --forest-bg: #E4EBDE;
+  --rust: #9C4526;
+  --rust-bg: #F3E1D6;
+  --slate: #4A5568;
+  --slate-bg: #E7E9EC;
+  --radius: 3px;
+  --shadow: 0 1px 2px rgba(35,35,35,0.08), 0 4px 12px rgba(35,35,35,0.06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.45;
+}
+
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  margin: 0;
+  color: var(--ink);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  background: var(--parchment-card);
+  border-bottom: 3px double var(--brass-line);
+}
+
+.brand { display: flex; align-items: center; gap: 14px; }
+
+.brand-mark {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--parchment-card);
+  background: var(--forest);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.topbar h1 { font-size: 1.35rem; }
+.subtitle { margin: 2px 0 0; color: var(--ink-soft); font-size: 0.85rem; }
+
+main { max-width: 980px; margin: 0 auto; padding: 20px 24px 64px; }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 20px 0 12px;
+}
+
+#search {
+  flex: 1 1 280px;
+  padding: 10px 12px;
+  border: 1px solid var(--brass-line);
+  border-radius: var(--radius);
+  background: var(--parchment-card);
+  font-size: 0.95rem;
+}
+
+#status-filter {
+  padding: 10px 12px;
+  border: 1px solid var(--brass-line);
+  border-radius: var(--radius);
+  background: var(--parchment-card);
+  font-size: 0.95rem;
+}
+
+.result-count { color: var(--ink-soft); font-size: 0.85rem; margin-left: auto; }
+
+.stats-strip {
+  background: var(--forest-bg);
+  border-left: 4px solid var(--forest);
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  margin-bottom: 16px;
+}
+.stats-label { font-weight: 600; margin-right: 6px; }
+
+.btn {
+  border: none;
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.05s ease, filter 0.15s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--forest); color: #fff; }
+.btn-primary:hover { filter: brightness(1.1); }
+.btn-secondary { background: transparent; border: 1px solid var(--ink-soft); color: var(--ink); }
+.btn-secondary:hover { background: rgba(0,0,0,0.04); }
+.btn-danger { background: transparent; color: var(--rust); border: 1px solid var(--rust); }
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--parchment-card);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+thead th {
+  text-align: left;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  padding: 10px 14px;
+  border-bottom: 2px solid var(--brass-line);
+}
+
+tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(156,122,60,0.25);
+  font-size: 0.92rem;
+  vertical-align: top;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: rgba(156,122,60,0.06); }
+
+.book-id { font-family: "Courier New", monospace; font-size: 0.8rem; color: var(--ink-soft); display: block; }
+.title-text { font-weight: 600; }
+.member-missing { color: var(--ink-soft); font-style: italic; }
+.date-mono { font-family: "Courier New", monospace; font-size: 0.85rem; }
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.badge-issued { background: var(--slate-bg); color: var(--slate); }
+.badge-overdue { background: var(--rust-bg); color: var(--rust); }
+.badge-returned { background: var(--forest-bg); color: var(--forest); }
+.badge-late { background: var(--rust-bg); color: var(--rust); }
+
+.overdue-days { font-size: 0.78rem; color: var(--rust); display: block; margin-top: 2px; }
+
+.row-actions button {
+  background: none;
+  border: none;
+  color: var(--forest);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 2px 4px;
+}
+.row-actions button + button { margin-left: 8px; color: var(--slate); }
+
+/* ---------- state panels ---------- */
+.state-panel {
+  text-align: center;
+  padding: 48px 20px;
+  background: var(--parchment-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--ink-soft);
+}
+.state-error { color: var(--rust); }
+.state-error button { margin-top: 12px; }
+.hint { font-size: 0.85rem; }
+
+.spinner {
+  width: 28px; height: 28px;
+  border: 3px solid var(--brass-line);
+  border-top-color: var(--forest);
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- modal ---------- */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(35,35,35,0.5);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+  z-index: 10;
+}
+.modal-backdrop[hidden] {
+  display: none;
+}
+.modal {
+  background: var(--parchment-card);
+  border-radius: var(--radius);
+  padding: 24px;
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+}
+.modal h2 { font-size: 1.2rem; margin-bottom: 16px; }
+#record-form label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+#record-form input {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 9px 10px;
+  border: 1px solid var(--brass-line);
+  border-radius: var(--radius);
+  font-size: 0.92rem;
+  font-family: inherit;
+}
+.optional { font-weight: 400; color: var(--ink-soft); font-size: 0.78rem; }
+.form-errors {
+  background: var(--rust-bg);
+  color: var(--rust);
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  white-space: pre-line;
+}
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+
+/* ---------- responsive: card layout below 640px ---------- */
+@media (max-width: 640px) {
+  .topbar { flex-wrap: wrap; }
+  thead { display: none; }
+  table, tbody, tr, td { display: block; width: 100%; }
+  tbody tr {
+    border: 1px solid var(--brass-line);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    padding: 8px 4px;
+  }
+  tbody td {
+    border: none;
+    padding: 6px 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circulation Register</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">Bk</span>
+    <div>
+      <h1>Circulation Register</h1>
+      <p class="subtitle">Issues, returns and overdue titles — at a glance</p>
+    </div>
+  </div>
+  <button id="btn-new" class="btn btn-primary">+ New issue</button>
+</header>
+
+<main>
+  <section class="toolbar">
+    <input id="search" type="search" placeholder="Search by title, book ID or member…" autocomplete="off">
+    <select id="status-filter">
+      <option value="All">All statuses</option>
+      <option value="Issued">Issued</option>
+      <option value="Overdue">Overdue</option>
+      <option value="Returned">Returned</option>
+      <option value="Returned late">Returned late</option>
+    </select>
+    <span id="result-count" class="result-count"></span>
+  </section>
+
+  <section id="stats-strip" class="stats-strip" hidden>
+    <span class="stats-label">Most borrowed:</span>
+    <span id="stats-list"></span>
+  </section>
+
+  <section id="state-loading" class="state-panel" hidden>
+    <div class="spinner"></div>
+    <p>Loading records…</p>
+  </section>
+
+  <section id="state-error" class="state-panel state-error" hidden>
+    <p id="error-message">Something went wrong.</p>
+    <button id="btn-retry" class="btn btn-secondary">Try again</button>
+  </section>
+
+  <section id="state-empty" class="state-panel" hidden>
+    <p>No records match this search.</p>
+    <p class="hint">Clear the search or filter, or add a new issue to get started.</p>
+  </section>
+
+  <section class="table-wrap">
+    <table id="records-table" hidden>
+      <thead>
+        <tr>
+          <th>Book</th>
+          <th>Member</th>
+          <th>Issued</th>
+          <th>Due</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="records-body"></tbody>
+    </table>
+  </section>
+</main>
+
+<!-- Card layout for small screens: JS renders the same data into #records-body;
+     CSS switches between table and card presentation at the breakpoint. -->
+
+<div id="modal-backdrop" class="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h2 id="modal-title">New issue</h2>
+    <form id="record-form">
+      <input type="hidden" id="f-issue-id">
+
+      <label>Book ID
+        <input id="f-book-id" required maxlength="20" placeholder="BK-121">
+      </label>
+
+      <label>Title
+        <input id="f-title" required maxlength="200" placeholder="Book title">
+      </label>
+
+      <label>Member name <span class="optional">(optional)</span>
+        <input id="f-member" maxlength="100" placeholder="Full name">
+      </label>
+
+      <label>Issue date
+        <input id="f-issue-date" type="date" required>
+      </label>
+
+      <label>Due date
+        <input id="f-due-date" type="date" required>
+      </label>
+
+      <label>Return date <span class="optional">(leave blank if still out)</span>
+        <input id="f-return-date" type="date">
+      </label>
+
+      <p id="form-errors" class="form-errors" hidden></p>
+
+      <div class="modal-actions">
+        <button type="button" id="btn-cancel" class="btn btn-secondary">Cancel</button>
+        <button type="submit" id="btn-save" class="btn btn-primary">Save record</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
